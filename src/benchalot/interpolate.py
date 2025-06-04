@@ -17,7 +17,7 @@ def create_variable_combinations(**kwargs):
         yield dict(zip(keys, instance))
 
 
-def interpolate_variables(string: str, variables: dict[str, str | int]) -> str:
+def interpolate_variables(string: str, variables: dict[str, str]) -> str:
     """Replace variable references with values.
 
     Args:

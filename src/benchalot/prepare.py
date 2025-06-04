@@ -40,7 +40,7 @@ class PreparedBenchmark:
     save_output: str | None
 
 
-def interpolate_commands(commands: list, variables: dict[str, str | int]) -> list[str]:
+def interpolate_commands(commands: list, variables: dict[str, str]) -> list[str]:
     """Replace variable references with values in multiple commands.
 
     Args:
@@ -76,7 +76,7 @@ def exclude_combination(
 
 def process_custom_metrics(
     metrics: list[dict[str, str]],
-    variables: dict[str, str | int] | None = None,
+    variables: dict[str, str] | None = None,
 ) -> list[dict[str, str]]:
     """Divide metrics into custom and built-in metrics.
 
