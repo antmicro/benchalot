@@ -2,7 +2,7 @@
 
 Copyright (c) 2024-2025 [Antmicro](https://www.antmicro.com)
 
-![Benchalot logo](./images/benchalot-logo.png)
+![Benchalot logo](./images/benchalot-logo.svg)
 
 ## Overview
 
