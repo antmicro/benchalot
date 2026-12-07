@@ -1,7 +1,29 @@
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
+
 import pandas as pd
 from benchalot.interpolate import interpolate_variables, create_variable_combinations
+from benchalot.main import get_argument_parser, main
 from benchalot.output import get_combination_filtered_dfs
+
+
+class TestCommandLineInterface(unittest.TestCase):
+    def test_no_arguments_prints_help(self):
+        output = StringIO()
+        with patch("sys.argv", ["benchalot"]), redirect_stdout(output):
+            main()
+
+        self.assertEqual(output.getvalue(), get_argument_parser().format_help())
+
+    def test_help_option_prints_help(self):
+        output = StringIO()
+        with patch("sys.argv", ["benchalot", "--help"]), redirect_stdout(output):
+            with self.assertRaises(SystemExit):
+                main()
+
+        self.assertEqual(output.getvalue(), get_argument_parser().format_help())
 
 
 class TestInterpoleVariables(unittest.TestCase):

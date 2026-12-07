@@ -1,5 +1,5 @@
 import yaml
-from sys import argv, executable
+import sys
 from benchalot.config import validate_config, validate_output_config
 from benchalot.prepare import prepare_benchmarks
 from benchalot.execute import perform_benchmarks
@@ -17,6 +17,9 @@ logger = getLogger(f"benchalot.{__name__}")
 
 def main():
     parser = get_argument_parser()
+    if len(sys.argv) == 1:
+        parser.print_help()
+        return
     args = parser.parse_args()
     setup_benchalot_logging(args.verbose, args.debug)
 
@@ -49,7 +52,7 @@ def main():
         print(
             "To perform system configuration, root privileges are required. Running sudo..."
         )
-        execvp("sudo", ["sudo", "-E", executable] + argv)
+        execvp("sudo", ["sudo", "-E", sys.executable] + sys.argv)
 
     benchmarks = prepare_benchmarks(config)
     logger.info("Preparing 'setup' and 'cleanup' commands...")
@@ -140,9 +143,8 @@ def get_argument_parser() -> ArgumentParser:
         dest="verbose",
         help="print basic information during benchalot execution",
     )
-    mul_input_split_group = parser.add_mutually_exclusive_group()
-    include_update_group = mul_input_split_group.add_mutually_exclusive_group()
-    include_update_group.add_argument(
+    input_group = parser.add_mutually_exclusive_group()
+    input_group.add_argument(
         "-i",
         "--include",
         nargs="+",
@@ -152,7 +154,7 @@ def get_argument_parser() -> ArgumentParser:
         help="append previous results to the new output",
     )
 
-    include_update_group.add_argument(
+    input_group.add_argument(
         "-r",
         "--results-from-csv",
         dest="results_from_csv",
@@ -161,7 +163,7 @@ def get_argument_parser() -> ArgumentParser:
         help="generate the output without re-running benchmarks",
         nargs="+",
     )
-    mul_input_split_group.add_argument(
+    input_group.add_argument(
         "-s",
         "--split",
         nargs="+",
